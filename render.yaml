@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: retina-matrix
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: RETINA_AUTH
+        sync: false
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: RETINA_HOME
+        value: /tmp/retina-home
