@@ -9,16 +9,16 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     OMP_NUM_THREADS=1
 
 ARG RETINA_REPO=https://github.com/danielnepo1/retinitis-pigmentosa
-ARG RETINA_COMMIT=b4cdda40f14c38fd26f807b696f5c5aceff90840
+ARG RETINA_COMMIT=99ef6845b3832113c46b9676c9615344363b1b15
 
 WORKDIR /app
 
-# Exact commit via GitHub tarball (no git needed). Integrity checked against the frozen edition.
+# Exact commit via GitHub tarball (no git needed). Integrity checked after dependencies are installed.
 RUN python -c "import urllib.request; urllib.request.urlretrieve('${RETINA_REPO}/archive/${RETINA_COMMIT}.tar.gz', '/tmp/src.tar.gz')" \
  && tar -xzf /tmp/src.tar.gz -C /app --strip-components=1 \
  && rm /tmp/src.tar.gz \
- && sha256sum -c --quiet migration/edition.sha256 \
  && pip install --no-cache-dir -r retina_matrix/requirements.txt \
+ && python3 -m retina_english verify && python3 -m retina_discovery verify \
  && rm -rf /root/.cache /tmp/*
 
 COPY render_entrypoint.py /app/render_entrypoint.py

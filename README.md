@@ -2,10 +2,10 @@
 
 Pacote isolado de deploy do laboratório da Matrix (`retina_matrix/web`) no **Render Free** (Web Service Docker).
 Não altera `danielnepo1/retinitis-pigmentosa`: o build baixa o tarball do commit fixo
-`b4cdda40f14c38fd26f807b696f5c5aceff90840` e confere `sha256sum -c migration/edition.sha256`.
+`99ef6845b3832113c46b9676c9615344363b1b15` e confere a integridade com `python3 -m retina_english verify && python3 -m retina_discovery verify`.
 
 ## Arquivos
-- `Dockerfile`: python:3.12-slim, tarball do commit fixo, verificação sha256, `retina_matrix/requirements.txt`, usuário não-root, porta 10000.
+- `Dockerfile`: python:3.12-slim, tarball do commit fixo, `retina_matrix/requirements.txt`, verificação `retina_english` e `retina_discovery`, usuário não-root, porta 10000.
 - `render_entrypoint.py`: exige `RETINA_AUTH`, sobe a Matrix em `127.0.0.1:3000` e faz proxy em `0.0.0.0:$PORT`.
 - `render.yaml`: Blueprint (web, docker, free, healthcheck `/healthz`).
 - `.dockerignore`.
